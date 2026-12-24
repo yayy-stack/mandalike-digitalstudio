@@ -660,6 +660,41 @@
 
 
 
+    <!-- CONTOH WEBSITE -->
+
+    <section id="contoh" class="relative py-24 md:py-32">
+      <div class="mx-auto max-w-7xl px-5 md:px-8">
+        <div class="reveal mb-14 md:mb-20">
+          <div class="mb-5 flex items-center gap-3">
+            <span class="h-1.5 w-1.5 bg-ember"></span>
+            <span class="font-mono text-[10px] uppercase tracking-[0.35em] text-cream/55 md:text-[11px]" data-i18n="contoh.eyebrow">Coba langsung</span>
+          </div>
+          <h2 class="font-display text-4xl font-semibold tracking-tight md:text-5xl"><span data-i18n="contoh.title">Contoh website</span><span class="text-ember">.</span></h2>
+          <p class="mt-4 max-w-xl text-sm text-cream/55 md:text-base" data-i18n="contoh.sub">Buka di HP dan coba tombol booking-nya. Nama bisnis di contoh ini fiktif, isinya nanti diganti dengan foto dan harga Anda.</p>
+        </div>
+        <div class="grid gap-4 md:grid-cols-2 md:gap-6">
+          <a href="/demo/trip/" target="_blank" rel="noopener" class="reveal group block overflow-hidden rounded-3xl border border-cream/[0.09] bg-gradient-to-b from-cream/[0.035] to-transparent transition-colors duration-500 hover:border-ember/40" data-testid="contoh-card-trip">
+            <div class="aspect-[16/10] overflow-hidden"><img src="/demo/trip.jpg" alt="Tampilan contoh website tour Arus Lombok Trip" width="960" height="600" loading="lazy" class="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]" /></div>
+            <div class="p-8 md:p-10">
+              <span class="font-mono text-[10px] uppercase tracking-[0.25em] text-cream/55" data-i18n="contoh.cards.0.tag">Tour &amp; Trip · 3 halaman</span>
+              <h3 class="mt-3 font-display text-xl font-semibold md:text-2xl" data-i18n="contoh.cards.0.title">Arus Lombok Trip</h3>
+              <p class="mt-3 text-sm leading-relaxed text-cream/55 md:text-base" data-i18n="contoh.cards.0.desc">Tamu pilih paket, isi tanggal dan jumlah orang, lalu booking-nya masuk ke WhatsApp.</p>
+              <span class="mt-6 inline-flex items-center gap-2 text-sm font-medium text-ember"><span data-i18n="contoh.open">Buka contohnya</span><i data-lucide="arrow-up-right" class="h-4 w-4"></i></span>
+            </div>
+          </a>
+          <a href="/demo/spa/" target="_blank" rel="noopener" class="reveal group block overflow-hidden rounded-3xl border border-cream/[0.09] bg-gradient-to-b from-cream/[0.035] to-transparent transition-colors duration-500 hover:border-ember/40" data-testid="contoh-card-spa" style="transition-delay:.12s">
+            <div class="aspect-[16/10] overflow-hidden"><img src="/demo/spa.jpg" alt="Tampilan contoh website spa Nyiur Spa" width="960" height="600" loading="lazy" class="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]" /></div>
+            <div class="p-8 md:p-10">
+              <span class="font-mono text-[10px] uppercase tracking-[0.25em] text-cream/55" data-i18n="contoh.cards.1.tag">Spa &amp; Wellness · 1 halaman</span>
+              <h3 class="mt-3 font-display text-xl font-semibold md:text-2xl" data-i18n="contoh.cards.1.title">Nyiur Spa</h3>
+              <p class="mt-3 text-sm leading-relaxed text-cream/55 md:text-base" data-i18n="contoh.cards.1.desc">Menu perawatan dan harga di satu halaman. Ketuk salah satu untuk booking lewat WhatsApp.</p>
+              <span class="mt-6 inline-flex items-center gap-2 text-sm font-medium text-ember"><span data-i18n="contoh.open">Buka contohnya</span><i data-lucide="arrow-up-right" class="h-4 w-4"></i></span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
     <!-- PRICING -->
 
     <section id="paket" class="relative overflow-hidden py-24 md:py-32">
@@ -832,6 +867,8 @@
 
           cards:[{title:"Secepat Mandalika",desc:"Website super cepat, anti-lemot."},{title:"Sekali Bayar",desc:"Bayar sekali, tanpa langganan bulanan. Paket Etalase bebas sewa server selamanya."},{title:"Mobile First",desc:"Tampilan sempurna di semua layar HP."}] },
 
+        contoh: { eyebrow:"Coba langsung", title:"Contoh website", sub:"Buka di HP dan coba tombol booking-nya. Nama bisnis di contoh ini fiktif, isinya nanti diganti dengan foto dan harga Anda.", open:"Buka contohnya",
+          cards:[{tag:"Tour & Trip · 3 halaman",title:"Arus Lombok Trip",desc:"Tamu pilih paket, isi tanggal dan jumlah orang, lalu booking-nya masuk ke WhatsApp."},{tag:"Spa & Wellness · 1 halaman",title:"Nyiur Spa",desc:"Menu perawatan dan harga di satu halaman. Ketuk salah satu untuk booking lewat WhatsApp."}] },
         wisata: { eyebrow:"Lombok & Sumbawa", title:"Website untuk bisnis wisata", sub:"Tamu sekarang mencari di Google dan Instagram sebelum booking. Biar mereka langsung menemukan dan menghubungi Anda.",
           cards:[{title:"Villa & Homestay",desc:"Galeri kamar, fasilitas, harga per malam, lokasi Maps, dan tombol booking langsung ke WhatsApp. Tanpa potongan komisi OTA."},{title:"Tour, Trip & Aktivitas",desc:"Paket Gili, Rinjani, snorkeling, diving, atau surfing lengkap dengan itinerary, harga, dan jadwal, rapi di HP tamu."},{title:"Spa & Wellness",desc:"Menu treatment, kelas yoga, paket retreat, dan reservasi via WhatsApp, dengan tampilan yang setenang layanan Anda."}] },
 
@@ -885,6 +922,8 @@
 
           cards:[{title:"As Fast as Mandalika",desc:"Super-fast websites, never laggy."},{title:"One-Time Payment",desc:"Pay once, no monthly subscription. The Showcase package has no server rent, ever."},{title:"Mobile First",desc:"Flawless on every phone screen."}] },
 
+        contoh: { eyebrow:"Try them", title:"Sample websites", sub:"Open one on your phone and try the booking button. The businesses are fictional. Yours would show your own photos and prices.", open:"Open the sample",
+          cards:[{tag:"Tours & Trips · 3 pages",title:"Arus Lombok Trip",desc:"Guests pick a package, add a date and group size, and the booking lands in your WhatsApp."},{tag:"Spa & Wellness · 1 page",title:"Nyiur Spa",desc:"Treatments and prices on one page. Tap one to book on WhatsApp."}] },
         wisata: { eyebrow:"Lombok & Sumbawa", title:"Websites for tourism businesses", sub:"Guests search Google and Instagram before they book. Let them find you and reach you directly.",
           cards:[{title:"Villas & Homestays",desc:"Room gallery, facilities, nightly rates, Maps location and a booking button straight to WhatsApp. No OTA commission."},{title:"Tours, Trips & Activities",desc:"Gili, Rinjani, snorkeling, diving or surf packages with itinerary, prices and schedule, neat on every phone."},{title:"Spa & Wellness",desc:"Treatment menu, yoga classes, retreat packages and WhatsApp reservations, with a look as calm as your service."}] },
 
