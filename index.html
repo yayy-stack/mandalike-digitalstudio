@@ -50,6 +50,38 @@
 
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 
+  <!-- Google Analytics: hanya aktif di mandalikedigital.com, berhenti kalau pengunjung memilih Tolak -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ dataLayer.push(arguments); }
+    (function () {
+      var ID = "G-Q92TVXBKYT", pilihan = null;
+      try { pilihan = localStorage.getItem("mandalike-lacak"); } catch (e) {}
+      window["ga-disable-" + ID] = pilihan === "tolak";
+      var eropa = ["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","ES","SE","IS","LI","NO","GB","CH"];
+      var iklan = { ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" };
+      gtag("consent", "default", Object.assign({ analytics_storage: "denied", region: eropa }, iklan));
+      gtag("consent", "default", Object.assign({ analytics_storage: "granted" }, iklan));
+      if (pilihan === "oke") gtag("consent", "update", { analytics_storage: "granted" });
+      gtag("js", new Date());
+      gtag("config", ID);
+      window.pilihLacak = function (p) {
+        try { localStorage.setItem("mandalike-lacak", p); } catch (e) {}
+        window["ga-disable-" + ID] = p === "tolak";
+        gtag("consent", "update", { analytics_storage: p === "oke" ? "granted" : "denied" });
+        var b = document.getElementById("info-lacak"); if (b) b.hidden = true;
+      };
+      document.addEventListener("click", function (e) {
+        var a = e.target.closest && e.target.closest('a[href*="wa.me/"]');
+        if (a) gtag("event", "klik_wa", { lokasi: a.dataset.testid || "lainnya", bahasa: document.documentElement.lang });
+      }, true);
+      if (pilihan !== "tolak" && /(^|\.)mandalikedigital\.com$/.test(location.hostname)) {
+        var t = document.createElement("script"); t.async = true;
+        t.src = "https://www.googletagmanager.com/gtag/js?id=" + ID; document.head.appendChild(t);
+      }
+    })();
+  </script>
+
   <script src="https://cdn.tailwindcss.com"></script>
 
   <script>
@@ -756,6 +788,8 @@
 
         <p class="text-xs text-cream/45 md:text-sm" data-i18n="footer.copyright">Copyright © 2026 Mandalike Digital Studio.</p>
 
+        <a href="/privasi/" class="text-xs text-cream/55 underline underline-offset-4 hover:text-ember md:text-sm" data-i18n="lacak.privasi">Kebijakan privasi</a>
+
       </div>
 
     </div>
@@ -763,6 +797,18 @@
   </footer>
 
 
+
+  <aside id="info-lacak" hidden aria-label="Privasi" style="position:fixed;left:16px;bottom:16px;z-index:60;width:min(340px,calc(100vw - 112px));background:#F3EFE6;color:#0B0B0B;border-radius:14px;padding:14px 16px;font-size:13px;line-height:1.45;box-shadow:0 10px 30px rgba(0,0,0,.35)">
+    <p><span data-i18n="lacak.teks">Kami menghitung kunjungan dengan Google Analytics.</span> <a href="/privasi/" style="text-decoration:underline" data-i18n="lacak.detail">Selengkapnya</a></p>
+    <div style="display:flex;gap:8px;margin-top:10px">
+      <button type="button" onclick="pilihLacak('tolak')" data-i18n="lacak.tolak" style="flex:1;min-height:40px;border:1px solid #0B0B0B;border-radius:10px;font-weight:600">Tolak</button>
+      <button type="button" onclick="pilihLacak('oke')" data-i18n="lacak.oke" style="flex:1;min-height:40px;border:1px solid #0B0B0B;border-radius:10px;font-weight:600">Izinkan</button>
+    </div>
+  </aside>
+  <script>
+    (function () { var p = null; try { p = localStorage.getItem("mandalike-lacak"); } catch (e) {}
+      if (!p) document.getElementById("info-lacak").hidden = false; })();
+  </script>
 
   <script src="https://unpkg.com/lenis@1.3.27/dist/lenis.min.js"></script>
 
@@ -825,6 +871,8 @@
 
           items:[{q:"Apa bedanya ketiga paket?",a:"Etalase untuk usaha yang baru mau punya website: 1 halaman dengan tombol WA. Pro Bisnis untuk usaha yang menerima booking tiap hari: domain sendiri, 3 halaman, dan form booking. Advance Bisnis untuk yang mengejar tamu asing: dua bahasa, 7 halaman, dan pelacak iklan."},{q:"Alamat website saya nanti apa?",a:"Paket Etalase memakai alamat gratis seperti namausaha.pages.dev. Kalau mau domain sendiri seperti namausaha.com, bisa ditambah sekitar Rp 225.000 per tahun. Paket Pro Bisnis dan Advance Bisnis sudah termasuk domain sendiri untuk tahun pertama."},{q:"Apakah benar tidak ada biaya bulanan?",a:"Benar. Kamu bayar website-nya sekali, dan hosting-nya gratis di semua paket. Yang diperpanjang tiap tahun hanya domain .com atau .id, sekitar Rp 225.000 per tahun mulai tahun kedua. Paket Etalase memakai alamat gratis, jadi tidak ada perpanjangan."},{q:"Saya tidak mengerti IT, apakah bisa?",a:"Sangat bisa. Anda cukup kirim foto dan info bisnis via WhatsApp, kami yang rakit semuanya sampai siap pakai."},{q:"Berapa lama website saya jadi?",a:"Paket Etalase selesai 2 hari setelah bahan (foto, teks, kontak) lengkap. Untuk Pro Bisnis dan Advance Bisnis, estimasinya tergantung jumlah halaman dan kami konfirmasi saat konsultasi."},{q:"Saya punya villa, homestay, atau usaha tour. Cocok?",a:"Sangat cocok. Kami bisa menampilkan galeri kamar atau paket trip, harga, lokasi di Google Maps, dan tombol pesan langsung ke WhatsApp, supaya tamu bisa booking langsung ke Anda tanpa potongan komisi OTA."},{q:"Apakah website bisa dua bahasa (Indonesia & Inggris)?",a:"Bisa. Paket Advance Bisnis sudah termasuk bahasa Indonesia dan Inggris, cocok kalau tamu kamu banyak dari luar negeri."},{q:"Apakah website saya bisa muncul di Google?",a:"Bisa. Semua website kami buat cepat dan rapi untuk Google, dan paket Pro Bisnis serta Advance Bisnis sudah termasuk optimasi SEO."}] },
 
+        lacak: { teks:"Kami menghitung kunjungan dengan Google Analytics.", detail:"Selengkapnya", tolak:"Tolak", oke:"Izinkan", privasi:"Kebijakan privasi" },
+
         footer: { titleA:"Siap Tingkatkan", titleB:"Penjualan Bulan Ini?", sub:"Ceritakan bisnismu hari ini — konsultasinya gratis, tanpa komitmen.", cta:"Chat Admin di WhatsApp", copyright:"Copyright © 2026 Mandalike Digital Studio." },
 
       },
@@ -877,6 +925,8 @@
         faq: { eyebrow:"FAQ", title:"Still unsure",
 
           items:[{q:"What is the difference between the three packages?",a:"Digital Showcase is for a first website: 1 page with a WhatsApp button. Pro Business is for businesses that take bookings daily: your own domain, 3 pages and a booking form. Advance Business is for reaching international guests: two languages, 7 pages and ad tracking."},{q:"What will my website address be?",a:"The Digital Showcase uses a free address like yourbusiness.pages.dev. If you want your own domain, such as yourbusiness.com, add about Rp 225,000 a year. Pro Business and Advance Business include your own domain for the first year."},{q:"Is it really free of monthly fees?",a:"Yes. You pay for the website once, and hosting is free on every package. The only yearly renewal is a .com or .id domain, about Rp 225,000 a year from year two. The Digital Showcase uses a free address, so there is nothing to renew."},{q:"I don't understand IT. Can I still do this?",a:"Absolutely. Just send your photos and business details via WhatsApp and we build everything until it's ready to use."},{q:"How long does it take?",a:"The Digital Showcase package is done 2 days after we receive your materials (photos, text, contacts). For Pro Business and Advance Business, the timeline depends on the number of pages and is confirmed during the consultation."},{q:"I run a villa, homestay or tour business. Is this for me?",a:"Definitely. We can show your rooms or trip packages, prices, a Google Maps location and a button that sends bookings straight to your WhatsApp, so guests book directly with you without OTA commissions."},{q:"Can my website be bilingual (Indonesian & English)?",a:"Yes. The Advance Business package includes English and Indonesian, ideal if many of your guests come from abroad."},{q:"Will my website show up on Google?",a:"Yes. Every site we build is fast and clean for Google, and the Pro Business and Advance Business packages include SEO optimization."}] },
+
+        lacak: { teks:"We count visits with Google Analytics.", detail:"Learn more", tolak:"Decline", oke:"Allow", privasi:"Privacy policy" },
 
         footer: { titleA:"Ready to Boost", titleB:"This Month's Sales?", sub:"Tell us about your business today — the consultation is free, no commitment.", cta:"Chat Admin on WhatsApp", copyright:"Copyright © 2026 Mandalike Digital Studio." },
 
