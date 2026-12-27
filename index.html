@@ -242,6 +242,17 @@
 
     .lang-opt.active { background: var(--ember); color: var(--ink); font-weight: 500; }
 
+    #kaki { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; pointer-events: none; }
+    #kaki > * { pointer-events: auto; }
+    #info-lacak:not([hidden]) { display: flex; align-items: center; gap: 8px; background: #F3EFE6; color: #0B0B0B; padding: 8px 12px 8px 16px; font-size: 12px; line-height: 1.35; }
+    #info-lacak p { flex: 1; } #info-lacak a { text-decoration: underline; }
+    #info-lacak button { min-height: 40px; padding: 0 12px; border: 1px solid #0B0B0B; border-radius: 10px; font-weight: 600; }
+    #wa-tombol { display: grid; place-items: center; width: 56px; height: 56px; margin: 0 16px 16px auto; border-radius: 50%; background: #25D366; color: #fff; box-shadow: 0 8px 24px rgba(0,0,0,.4); transition: transform .25s; }
+    #wa-tombol:hover { transform: scale(1.060); }
+    #wa-tombol svg { width: 30px; height: 30px; }
+    @media (max-width: 767px) { footer { padding-bottom: 96px !important; } }
+    @media (min-width: 768px) { #info-lacak:not([hidden]) { position: absolute; left: 0; bottom: 0; width: max-content; margin: 0 0 16px 16px; border-radius: 12px; gap: 12px; } #wa-tombol { margin: 0 24px 24px auto; } }
+
     @media (prefers-reduced-motion: reduce) { .animate-marquee, .animate-float, .hero-line { animation: none; } .hero-line { transform: none; } }
 
   </style>
@@ -284,7 +295,7 @@
 
         </div>
 
-        <a href="https://wa.me/628970045290?text=Halo%20Mandalike,%20saya%20mau%20konsultasi%20pembuatan%20website" target="_blank" rel="noopener noreferrer" data-testid="nav-cta" data-i18n="nav.cta" class="rounded-full border border-cream/15 px-4 py-2 text-xs font-medium text-cream/85 transition-all duration-300 hover:border-ember hover:text-ember hover:shadow-[0_0_24px_-6px_rgba(255,69,0,0.5)] md:px-6 md:py-2.5 md:text-sm">Konsultasi Gratis</a>
+        <a href="https://wa.me/628970045290?text=Halo%20Mandalike,%20saya%20mau%20konsultasi%20pembuatan%20website" target="_blank" rel="noopener noreferrer" data-testid="nav-cta" data-i18n="nav.cta" class="rounded-full border border-cream/15 px-4 py-2 text-xs font-medium text-cream/85 transition-all duration-300 hover:border-ember hover:text-ember hover:shadow-[0_0_24px_-6px_rgba(255,69,0,0.5)] md:px-6 md:py-2.5 md:text-sm">Chat WhatsApp</a>
 
       </div>
 
@@ -635,20 +646,20 @@
 
     <!-- CONTOH WEBSITE -->
 
-    <section id="contoh" class="relative py-24 md:py-32">
+    <section id="contoh" class="relative scroll-mt-[72px] py-10 md:py-32">
       <div class="mx-auto max-w-7xl px-5 md:px-8">
-        <div class="reveal mb-14 md:mb-20">
-          <div class="mb-5 flex items-center gap-3">
-            <span class="h-1.5 w-1.5 bg-ember"></span>
-            <span class="font-mono text-[10px] uppercase tracking-[0.35em] text-cream/55 md:text-[11px]" data-i18n="contoh.eyebrow">Coba langsung</span>
+        <div class="mb-10 md:mb-16">
+          <h2 class="max-w-2xl font-display text-[2rem] font-semibold leading-[1.1] tracking-tight md:text-5xl"><span id="contoh-judul"></span><span class="text-ember">.</span></h2>
+          <p class="mt-4 max-w-xl text-base leading-relaxed text-cream/70" data-i18n="contoh.sub"></p>
+          <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <a href="https://wa.me/628970045290" target="_blank" rel="noopener noreferrer" data-testid="contoh-cta" data-wa-usaha class="inline-flex min-h-[52px] items-center gap-2.5 rounded-full bg-[#25D366] px-6 text-base font-bold text-ink"><svg viewBox="0 0 24 24" fill="currentColor" class="h-5 w-5 shrink-0" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span data-i18n="contoh.wa">Tanya lewat WhatsApp</span></a>
+            <a href="#paket" class="inline-flex min-h-[44px] items-center text-sm font-medium text-cream/75 underline underline-offset-4 hover:text-ember" data-i18n="contoh.paket">Lihat isi paketnya</a>
           </div>
-          <h2 class="font-display text-4xl font-semibold tracking-tight md:text-5xl"><span data-i18n="contoh.title">Contoh website</span><span class="text-ember">.</span></h2>
-          <p class="mt-4 max-w-xl text-sm text-cream/55 md:text-base" data-i18n="contoh.sub">Buka di HP dan coba tombol booking-nya. Nama bisnis di contoh ini fiktif, isinya nanti diganti dengan foto dan harga Anda.</p>
         </div>
         <div class="grid gap-4 md:grid-cols-2 md:gap-6">
           <a href="/demo/trip/" target="_blank" rel="noopener" class="reveal group block overflow-hidden rounded-3xl border border-cream/[0.09] bg-gradient-to-b from-cream/[0.035] to-transparent transition-colors duration-500 hover:border-ember/40" data-testid="contoh-card-trip">
             <div class="aspect-[16/10] overflow-hidden"><img src="/demo/trip.jpg" alt="Tampilan contoh website tour Arus Lombok Trip" width="960" height="600" loading="lazy" class="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]" /></div>
-            <div class="p-8 md:p-10">
+            <div class="p-6 md:p-10">
               <span class="font-mono text-[10px] uppercase tracking-[0.25em] text-cream/55" data-i18n="contoh.cards.0.tag">Tour &amp; Trip · 3 halaman</span>
               <h3 class="mt-3 font-display text-xl font-semibold md:text-2xl" data-i18n="contoh.cards.0.title">Arus Lombok Trip</h3>
               <p class="mt-3 text-sm leading-relaxed text-cream/55 md:text-base" data-i18n="contoh.cards.0.desc">Tamu pilih paket, isi tanggal dan jumlah orang, lalu booking-nya masuk ke WhatsApp.</p>
@@ -657,7 +668,7 @@
           </a>
           <a href="/demo/spa/" target="_blank" rel="noopener" class="reveal group block overflow-hidden rounded-3xl border border-cream/[0.09] bg-gradient-to-b from-cream/[0.035] to-transparent transition-colors duration-500 hover:border-ember/40" data-testid="contoh-card-spa" style="transition-delay:.12s">
             <div class="aspect-[16/10] overflow-hidden"><img src="/demo/spa.jpg" alt="Tampilan contoh website spa Nyiur Spa" width="960" height="600" loading="lazy" class="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]" /></div>
-            <div class="p-8 md:p-10">
+            <div class="p-6 md:p-10">
               <span class="font-mono text-[10px] uppercase tracking-[0.25em] text-cream/55" data-i18n="contoh.cards.1.tag">Spa &amp; Wellness · 1 halaman</span>
               <h3 class="mt-3 font-display text-xl font-semibold md:text-2xl" data-i18n="contoh.cards.1.title">Nyiur Spa</h3>
               <p class="mt-3 text-sm leading-relaxed text-cream/55 md:text-base" data-i18n="contoh.cards.1.desc">Menu perawatan dan harga di satu halaman. Ketuk salah satu untuk booking lewat WhatsApp.</p>
@@ -665,6 +676,7 @@
             </div>
           </a>
         </div>
+        <p class="mt-6 text-sm leading-relaxed text-cream/60" data-i18n="contoh.catatan"></p>
       </div>
     </section>
 
@@ -798,13 +810,14 @@
 
 
 
-  <aside id="info-lacak" hidden aria-label="Privasi" style="position:fixed;left:16px;bottom:16px;z-index:60;width:min(340px,calc(100vw - 112px));background:#F3EFE6;color:#0B0B0B;border-radius:14px;padding:14px 16px;font-size:13px;line-height:1.45;box-shadow:0 10px 30px rgba(0,0,0,.35)">
-    <p><span data-i18n="lacak.teks">Kami menghitung kunjungan dengan Google Analytics.</span> <a href="/privasi/" style="text-decoration:underline" data-i18n="lacak.detail">Selengkapnya</a></p>
-    <div style="display:flex;gap:8px;margin-top:10px">
-      <button type="button" onclick="pilihLacak('tolak')" data-i18n="lacak.tolak" style="flex:1;min-height:40px;border:1px solid #0B0B0B;border-radius:10px;font-weight:600">Tolak</button>
-      <button type="button" onclick="pilihLacak('oke')" data-i18n="lacak.oke" style="flex:1;min-height:40px;border:1px solid #0B0B0B;border-radius:10px;font-weight:600">Izinkan</button>
-    </div>
-  </aside>
+  <div id="kaki">
+    <a id="wa-tombol" data-testid="wa-melayang" data-wa-usaha data-i18n-label="contoh.wa" aria-label="Tanya lewat WhatsApp" href="https://wa.me/628970045290" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
+    <aside id="info-lacak" hidden aria-label="Privasi">
+      <p><span data-i18n="lacak.teks">Kunjungan dihitung dengan Google Analytics.</span> <a href="/privasi/" data-i18n="lacak.detail">Detail</a></p>
+      <button type="button" onclick="pilihLacak('tolak')" data-i18n="lacak.tolak">Tolak</button>
+      <button type="button" onclick="pilihLacak('oke')" data-i18n="lacak.oke">Izinkan</button>
+    </aside>
+  </div>
   <script>
     (function () { var p = null; try { p = localStorage.getItem("mandalike-lacak"); } catch (e) {}
       if (!p) document.getElementById("info-lacak").hidden = false; })();
@@ -824,7 +837,7 @@
 
       id: {
 
-        nav: { cta: "Konsultasi Gratis" },
+        nav: { cta: "Chat WhatsApp" },
 
         hero: {
 
@@ -854,7 +867,7 @@
 
           cards:[{title:"Secepat Mandalika",desc:"Website super cepat, anti-lemot."},{title:"Sekali Bayar",desc:"Bayar sekali, tanpa biaya bulanan. Hosting-nya gratis di semua paket."},{title:"Mobile First",desc:"Tampilan sempurna di semua layar HP."}] },
 
-        contoh: { eyebrow:"Coba langsung", title:"Contoh website", sub:"Buka di HP dan coba tombol booking-nya. Nama bisnis di contoh ini fiktif, isinya nanti diganti dengan foto dan harga Anda.", open:"Buka contohnya",
+        contoh: { judul:"Website untuk usahamu, mulai Rp 499.000", judulTrip:"Website untuk usaha trip, mulai Rp 499.000", sub:"Sekali bayar, hosting gratis, tanpa biaya bulanan. Buka contohnya di bawah dan coba sendiri.", wa:"Tanya lewat WhatsApp", paket:"Lihat isi paketnya", catatan:"Form booking tersedia mulai paket Pro Bisnis, dua bahasa di paket Advance Bisnis. Nama usaha di kedua contoh hanya rekaan.", pesan:"Halo Mandalike, saya mau tanya soal website mulai Rp 499.000 untuk usaha saya.", pesanTrip:"Halo Mandalike, saya punya usaha trip dan mau tanya soal website mulai Rp 499.000.", pesanPaket:"Halo Mandalike, saya mau tanya soal paket ", open:"Buka contohnya",
           cards:[{tag:"Tour & Trip · 3 halaman",title:"Arus Lombok Trip",desc:"Tamu pilih paket, isi tanggal dan jumlah orang, lalu booking-nya masuk ke WhatsApp."},{tag:"Spa & Wellness · 1 halaman",title:"Nyiur Spa",desc:"Menu perawatan dan harga di satu halaman. Ketuk salah satu untuk booking lewat WhatsApp."}] },
         wisata: { eyebrow:"Lombok & Sumbawa", title:"Website untuk bisnis wisata", sub:"Tamu sekarang mencari di Google dan Instagram sebelum booking. Biar mereka langsung menemukan dan menghubungi Anda.",
           cards:[{title:"Villa & Homestay",desc:"Galeri kamar, fasilitas, harga per malam, lokasi Maps, dan tombol booking langsung ke WhatsApp. Tanpa potongan komisi OTA."},{title:"Tour, Trip & Aktivitas",desc:"Paket Gili, Rinjani, snorkeling, diving, atau surfing lengkap dengan itinerary, harga, dan jadwal, rapi di HP tamu."},{title:"Spa & Wellness",desc:"Menu treatment, kelas yoga, paket retreat, dan reservasi via WhatsApp, dengan tampilan yang setenang layanan Anda."}] },
@@ -871,7 +884,7 @@
 
           items:[{q:"Apa bedanya ketiga paket?",a:"Etalase untuk usaha yang baru mau punya website: 1 halaman dengan tombol WA. Pro Bisnis untuk usaha yang menerima booking tiap hari: domain sendiri, 3 halaman, dan form booking. Advance Bisnis untuk yang mengejar tamu asing: dua bahasa, 7 halaman, dan pelacak iklan."},{q:"Alamat website saya nanti apa?",a:"Paket Etalase memakai alamat gratis seperti namausaha.pages.dev. Kalau mau domain sendiri seperti namausaha.com, bisa ditambah sekitar Rp 225.000 per tahun. Paket Pro Bisnis dan Advance Bisnis sudah termasuk domain sendiri untuk tahun pertama."},{q:"Apakah benar tidak ada biaya bulanan?",a:"Benar. Kamu bayar website-nya sekali, dan hosting-nya gratis di semua paket. Yang diperpanjang tiap tahun hanya domain .com atau .id, sekitar Rp 225.000 per tahun mulai tahun kedua. Paket Etalase memakai alamat gratis, jadi tidak ada perpanjangan."},{q:"Saya tidak mengerti IT, apakah bisa?",a:"Sangat bisa. Anda cukup kirim foto dan info bisnis via WhatsApp, kami yang rakit semuanya sampai siap pakai."},{q:"Berapa lama website saya jadi?",a:"Paket Etalase selesai 2 hari setelah bahan (foto, teks, kontak) lengkap. Untuk Pro Bisnis dan Advance Bisnis, estimasinya tergantung jumlah halaman dan kami konfirmasi saat konsultasi."},{q:"Saya punya villa, homestay, atau usaha tour. Cocok?",a:"Sangat cocok. Kami bisa menampilkan galeri kamar atau paket trip, harga, lokasi di Google Maps, dan tombol pesan langsung ke WhatsApp, supaya tamu bisa booking langsung ke Anda tanpa potongan komisi OTA."},{q:"Apakah website bisa dua bahasa (Indonesia & Inggris)?",a:"Bisa. Paket Advance Bisnis sudah termasuk bahasa Indonesia dan Inggris, cocok kalau tamu kamu banyak dari luar negeri."},{q:"Apakah website saya bisa muncul di Google?",a:"Bisa. Semua website kami buat cepat dan rapi untuk Google, dan paket Pro Bisnis serta Advance Bisnis sudah termasuk optimasi SEO."}] },
 
-        lacak: { teks:"Kami menghitung kunjungan dengan Google Analytics.", detail:"Selengkapnya", tolak:"Tolak", oke:"Izinkan", privasi:"Kebijakan privasi" },
+        lacak: { teks:"Kunjungan dihitung dengan Google Analytics.", detail:"Detail", tolak:"Tolak", oke:"Izinkan", privasi:"Kebijakan privasi" },
 
         footer: { titleA:"Siap Tingkatkan", titleB:"Penjualan Bulan Ini?", sub:"Ceritakan bisnismu hari ini — konsultasinya gratis, tanpa komitmen.", cta:"Chat Admin di WhatsApp", copyright:"Copyright © 2026 Mandalike Digital Studio." },
 
@@ -879,7 +892,7 @@
 
       en: {
 
-        nav: { cta: "Free Consultation" },
+        nav: { cta: "Chat WhatsApp" },
 
         hero: {
 
@@ -909,7 +922,7 @@
 
           cards:[{title:"As Fast as Mandalika",desc:"Super-fast websites, never laggy."},{title:"One-Time Payment",desc:"Pay once, no monthly fees. Hosting is free on every package."},{title:"Mobile First",desc:"Flawless on every phone screen."}] },
 
-        contoh: { eyebrow:"Try them", title:"Sample websites", sub:"Open one on your phone and try the booking button. The businesses are fictional. Yours would show your own photos and prices.", open:"Open the sample",
+        contoh: { judul:"A website for your business, from Rp 499,000", judulTrip:"A website for your trip business, from Rp 499,000", sub:"Pay once, free hosting, no monthly fee. Open a sample below and try it yourself.", wa:"Ask on WhatsApp", paket:"See what is included", catatan:"The booking form comes with Pro Bisnis and up, two languages with Advance Bisnis. The business names in both samples are made up.", pesan:"Hi Mandalike, I would like to ask about a website from Rp 499,000 for my business.", pesanTrip:"Hi Mandalike, I run a trip business and would like to ask about a website from Rp 499,000.", pesanPaket:"Hi Mandalike, I would like to ask about the package ", open:"Open the sample",
           cards:[{tag:"Tours & Trips · 3 pages",title:"Arus Lombok Trip",desc:"Guests pick a package, add a date and group size, and the booking lands in your WhatsApp."},{tag:"Spa & Wellness · 1 page",title:"Nyiur Spa",desc:"Treatments and prices on one page. Tap one to book on WhatsApp."}] },
         wisata: { eyebrow:"Lombok & Sumbawa", title:"Websites for tourism businesses", sub:"Guests search Google and Instagram before they book. Let them find you and reach you directly.",
           cards:[{title:"Villas & Homestays",desc:"Room gallery, facilities, nightly rates, Maps location and a booking button straight to WhatsApp. No OTA commission."},{title:"Tours, Trips & Activities",desc:"Gili, Rinjani, snorkeling, diving or surf packages with itinerary, prices and schedule, neat on every phone."},{title:"Spa & Wellness",desc:"Treatment menu, yoga classes, retreat packages and WhatsApp reservations, with a look as calm as your service."}] },
@@ -926,7 +939,7 @@
 
           items:[{q:"What is the difference between the three packages?",a:"Digital Showcase is for a first website: 1 page with a WhatsApp button. Pro Business is for businesses that take bookings daily: your own domain, 3 pages and a booking form. Advance Business is for reaching international guests: two languages, 7 pages and ad tracking."},{q:"What will my website address be?",a:"The Digital Showcase uses a free address like yourbusiness.pages.dev. If you want your own domain, such as yourbusiness.com, add about Rp 225,000 a year. Pro Business and Advance Business include your own domain for the first year."},{q:"Is it really free of monthly fees?",a:"Yes. You pay for the website once, and hosting is free on every package. The only yearly renewal is a .com or .id domain, about Rp 225,000 a year from year two. The Digital Showcase uses a free address, so there is nothing to renew."},{q:"I don't understand IT. Can I still do this?",a:"Absolutely. Just send your photos and business details via WhatsApp and we build everything until it's ready to use."},{q:"How long does it take?",a:"The Digital Showcase package is done 2 days after we receive your materials (photos, text, contacts). For Pro Business and Advance Business, the timeline depends on the number of pages and is confirmed during the consultation."},{q:"I run a villa, homestay or tour business. Is this for me?",a:"Definitely. We can show your rooms or trip packages, prices, a Google Maps location and a button that sends bookings straight to your WhatsApp, so guests book directly with you without OTA commissions."},{q:"Can my website be bilingual (Indonesian & English)?",a:"Yes. The Advance Business package includes English and Indonesian, ideal if many of your guests come from abroad."},{q:"Will my website show up on Google?",a:"Yes. Every site we build is fast and clean for Google, and the Pro Business and Advance Business packages include SEO optimization."}] },
 
-        lacak: { teks:"We count visits with Google Analytics.", detail:"Learn more", tolak:"Decline", oke:"Allow", privasi:"Privacy policy" },
+        lacak: { teks:"Visits are counted with Google Analytics.", detail:"Details", tolak:"Decline", oke:"Allow", privasi:"Privacy policy" },
 
         footer: { titleA:"Ready to Boost", titleB:"This Month's Sales?", sub:"Tell us about your business today — the consultation is free, no commitment.", cta:"Chat Admin on WhatsApp", copyright:"Copyright © 2026 Mandalike Digital Studio." },
 
@@ -1008,7 +1021,7 @@
 
     function renderPricing() {
 
-      const ids = ["etalase", "pro", "advance-bisnis"];
+      const ids = ["etalase", "pro", "advance-bisnis"], namaPaket = ["Etalase (Rp 499.000)", "Pro Bisnis (Rp 1.299.000)", "Advance Bisnis (Rp 2.499.000)"];
 
       document.getElementById("pricing-cards").innerHTML = T().pricing.plans
 
@@ -1045,7 +1058,7 @@
 
               .join("")}</ul>
 
-            <a href="${WA_URL}" target="_blank" rel="noopener noreferrer" data-testid="pricing-cta-${ids[i]}" class="mt-9 inline-flex items-center justify-center rounded-full py-3.5 text-sm font-bold transition-all duration-300 ${featured ? "bg-ember text-ink hover:-translate-y-0.5 hover:shadow-[0_14px_44px_-10px_rgba(255,69,0,0.65)]" : "border border-cream/20 text-cream hover:-translate-y-0.5 hover:border-ember hover:text-ember"}">${p.cta}</a>
+            <a href="${pesanWa(get("contoh.pesanPaket") + namaPaket[i] + ".")}" target="_blank" rel="noopener noreferrer" data-testid="pricing-cta-${ids[i]}" class="mt-9 inline-flex items-center justify-center rounded-full py-3.5 text-sm font-bold transition-all duration-300 ${featured ? "bg-ember text-ink hover:-translate-y-0.5 hover:shadow-[0_14px_44px_-10px_rgba(255,69,0,0.65)]" : "border border-cream/20 text-cream hover:-translate-y-0.5 hover:border-ember hover:text-ember"}">${p.cta}</a>
 
           </div>`;
 
@@ -1117,6 +1130,15 @@
 
 
 
+    const pesanWa = (t) => "https://wa.me/628970045290?text=" + encodeURIComponent(t);
+    // Pengunjung dari iklan video trip melihat judul dan pesan WA khusus usaha trip
+    const dariTrip = new URLSearchParams(location.search).get("utm_content") === "video-trip";
+    function renderContoh() {
+      document.getElementById("contoh-judul").textContent = get(dariTrip ? "contoh.judulTrip" : "contoh.judul");
+      document.querySelectorAll("[data-wa-usaha]").forEach((a) => { a.href = pesanWa(get(dariTrip ? "contoh.pesanTrip" : "contoh.pesan")); });
+      document.querySelectorAll("[data-i18n-label]").forEach((b) => b.setAttribute("aria-label", get(b.dataset.i18nLabel)));
+    }
+
     function applyLang() {
 
       document.documentElement.lang = lang;
@@ -1134,6 +1156,8 @@
       document.querySelectorAll("[data-lang-btn]").forEach((b) => b.classList.toggle("active", b.dataset.langBtn === lang));
 
       renderHeroLines();
+
+      renderContoh();
 
       renderTrust();
 

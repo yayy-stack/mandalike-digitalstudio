@@ -160,6 +160,7 @@ footer{background:var(--ink);color:#bdbdb6;padding:80px 0 120px;overflow:hidden}
 .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
 </style>
+<script src="/lacak.js"></script>
 </head>
 <body>
 
@@ -334,7 +335,8 @@ function setLang(l){
   document.querySelectorAll(".js-wa").forEach(a=>{a.href=waLink();a.target="_blank";a.rel="noopener"});
   renderMenu();
 }
-setLang(/^id/i.test(navigator.language)?"id":"en");
+let bahasaAwal="id";try{bahasaAwal=localStorage.getItem("mandalike-lang")||"id"}catch(e){}
+setLang(bahasaAwal);
 // sticky nav after hero
 const nav=document.getElementById("nav"),hero=document.getElementById("top");
 addEventListener("scroll",()=>nav.classList.toggle("solid",scrollY>hero.offsetTop+hero.offsetHeight-80),{passive:true});
